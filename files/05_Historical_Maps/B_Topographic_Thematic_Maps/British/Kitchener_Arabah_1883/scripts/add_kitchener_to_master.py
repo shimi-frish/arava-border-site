@@ -5,7 +5,7 @@ ROOT=sys.argv[1]; M=os.path.join(ROOT,'Israel_Jordan_Arava_MASTER.qgz')
 stamp=datetime.datetime.now().strftime('%Y-%m-%d_%H%M')
 shutil.copy2(M,os.path.join(ROOT,'99_Archive','qgz_backups',f'Israel_Jordan_Arava_MASTER_BEFORE_kitchener_{stamp}.qgz'))
 OLD='מפות בריטיות מוקדמות 1914–1916 (סיני וואדי ערבה)'; NEW='מפות בריטיות מוקדמות 1883–1916 (סיני וואדי ערבה)'
-SRC='./05_Historical_Maps/Kitchener_Arabah_1883/Kitchener_Arabah_1883_ITM.tif'
+SRC='./05_Historical_Maps/B_Topographic_Thematic_Maps/British/Kitchener_Arabah_1883/Kitchener_Arabah_1883_ITM.tif'
 NAME='ואדי ערבה 1:380,160 – מדידת קיצ\'נר 1883 (ארמסטרונג 1886)'
 AB=('Map of the Wady el Arabah from the surveys of Major Kitchener, R.E., reduced from the 3/8 inch map by Geo. Armstrong; geological details by Prof. Hull. '
     'Stanford, London, 1886 (Hull, Memoir on the Geology and Geography of Arabia Petraea, SWP). Scale 6 miles to an inch. '

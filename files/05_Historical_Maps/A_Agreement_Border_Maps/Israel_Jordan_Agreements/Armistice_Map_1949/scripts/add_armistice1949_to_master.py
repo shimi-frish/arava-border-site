@@ -6,7 +6,7 @@ from lxml import etree
 ROOT = sys.argv[1]; M = os.path.join(ROOT, 'Israel_Jordan_Arava_MASTER.qgz'); EXT = json.load(open(sys.argv[2]))
 stamp = datetime.datetime.now().strftime('%Y-%m-%d_%H%M')
 shutil.copy2(M, os.path.join(ROOT, '99_Archive', 'qgz_backups', f'Israel_Jordan_Arava_MASTER_BEFORE_armistice1949_{stamp}.qgz'))
-SRC = './05_Historical_Maps/Armistice_Map_1949/georef/Armistice_Map_1949_Palestine_250k_ITM.tif'
+SRC = './05_Historical_Maps/A_Agreement_Border_Maps/Israel_Jordan_Agreements/Armistice_Map_1949/georef/Armistice_Map_1949_Palestine_250k_ITM.tif'
 NAME = 'מפת הסכם שביתת הנשק ישראל–ירדן 1949 (פלשתינה 1:250,000, מהדורת 1946, חתומה)'
 AB = ('Map annexed to the Israel-Hashemite Jordan Kingdom General Armistice Agreement, Rhodes, 3 April 1949, signed '
       '(top left of North sheet) by Col. A. Sudki El-Jundi (Jordan) and Moshe Dayan (Israel). Base map: Palestine 1:250,000 '

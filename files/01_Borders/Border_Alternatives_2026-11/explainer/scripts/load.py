@@ -3,7 +3,7 @@ from shapely.geometry import LineString, MultiLineString
 from shapely.ops import linemerge
 U='/mnt/user-data/uploads/Israel-Jordan-Arava/'
 P='/mnt/project-files/border-alternatives/'
-V='/mnt/project-files/valley-final/Arava_valley_final_2026-11-17.gpkg'
+V=U+'06_Valley_Analysis/Arava_Valley_Final_2026-11/Arava_valley_final_2026-11-17.gpkg'
 def rd(f,l): return gpd.read_file(f,layer=l).to_crs(2039)
 ALTS={
 1:('קו המנדט (מפת 1942, גיליון דרום)',rd(U+'01_Borders/Mandate_border_1942_digitized.gpkg','Mandate_border_1942_digitized')),

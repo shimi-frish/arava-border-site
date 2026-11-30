@@ -6,7 +6,7 @@ ROOT=sys.argv[1]; M=os.path.join(ROOT,'Israel_Jordan_Arava_MASTER.qgz')
 EXT=json.load(open(sys.argv[2]))
 stamp=datetime.datetime.now().strftime('%Y-%m-%d_%H%M')
 shutil.copy2(M,os.path.join(ROOT,'99_Archive','qgz_backups',f'Israel_Jordan_Arava_MASTER_BEFORE_british_early_{stamp}.qgz'))
-P='./05_Historical_Maps/British_Early_1914-1916/'
+P='./05_Historical_Maps/B_Topographic_Thematic_Maps/British/British_Early_1914-1916/'
 GN='מפות בריטיות מוקדמות 1914–1916 (סיני וואדי ערבה)'
 SRC='Scan: National Library of Israel (Eran Laor collection) via Wikimedia Commons. Georeferenced 2026-11-18 by thin-plate spline on printed graticule intersections, source datum Egypt 1907 (EPSG:4229) -> ITM. '
 R=[dict(f='Sinai_Wadi_el_Jeib_1915_125k_ITM.tif',name='סיני 1:125,000 – ואדי אל-ג\'ייב (1914–1915)',

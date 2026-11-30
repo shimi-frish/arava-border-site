@@ -1,0 +1,78 @@
+{
+ "length_km": 174.4,
+ "by_source_km": {
+  "armistice_line_gap": 2.4,
+  "sheet50k_Arvat_Yafruk_24-IV_1972": 7.4,
+  "sheet50k_Beer_Menuha_24-II_1973": 5.4,
+  "sheet50k_Beer_Ora_25-IV_1987": 21.2,
+  "sheet50k_Eilat_26-I-II_1992": 17.1,
+  "sheet50k_Yotvata_25-II_1990": 7.5,
+  "trail_sheet14_1993": 34.0,
+  "trail_sheet17_1991": 50.0,
+  "yahel_before_treaty": 13.6,
+  "yotvata_before_treaty": 12.3
+ },
+ "junction_jumps_m": [
+  [
+   "armistice_line_gap",
+   "trail_sheet14_1993",
+   115
+  ],
+  [
+   "trail_sheet14_1993",
+   "trail_sheet17_1991",
+   380
+  ],
+  [
+   "trail_sheet17_1991",
+   "sheet50k_Beer_Menuha_24-II_1973",
+   106
+  ],
+  [
+   "sheet50k_Beer_Menuha_24-II_1973",
+   "sheet50k_Arvat_Yafruk_24-IV_1972",
+   759
+  ],
+  [
+   "sheet50k_Arvat_Yafruk_24-IV_1972",
+   "yahel_before_treaty",
+   322
+  ],
+  [
+   "yahel_before_treaty",
+   "sheet50k_Arvat_Yafruk_24-IV_1972",
+   416
+  ],
+  [
+   "sheet50k_Arvat_Yafruk_24-IV_1972",
+   "sheet50k_Yotvata_25-II_1990",
+   417
+  ],
+  [
+   "sheet50k_Yotvata_25-II_1990",
+   "yotvata_before_treaty",
+   795
+  ],
+  [
+   "yotvata_before_treaty",
+   "sheet50k_Yotvata_25-II_1990",
+   228
+  ],
+  [
+   "sheet50k_Yotvata_25-II_1990",
+   "sheet50k_Yotvata_25-II_1990",
+   107
+  ],
+  [
+   "sheet50k_Yotvata_25-II_1990",
+   "sheet50k_Beer_Ora_25-IV_1987",
+   103
+  ],
+  [
+   "sheet50k_Beer_Ora_25-IV_1987",
+   "sheet50k_Eilat_26-I-II_1992",
+   70
+  ]
+ ],
+ "ceasefire_line_km": 148.5
+}
