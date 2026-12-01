@@ -86,7 +86,7 @@ def wrap(t,n):
 def save(fig,name):
     for ax in fig.axes: ax.set_xlabel(''); ax.set_ylabel('')
     fig.savefig(f'/tmp/claude-0/a4/{name}.png',dpi=200); fig.savefig(f'/tmp/claude-0/a4/{name}.pdf'); plt.close(fig)
-STATS={1:(542,1360),2:(1319,2711),3:(2657,2374),4:(879,1218),5:(437,732),7:(271,469),8:(352,508),9:(365,469)}
+STATS={1:(542,1360),2:(1319,2711),3:(2657,2374),4:(879,1218),5:(437,732),7:(278,427),8:(357,473),9:(365,469)}
 def st(k): m,s=STATS[k]; return f"מרחק חציוני {m:,} מ', סטיית תקן {s:,} מ' (דגימה כל 250 מ' לאורך הערבה)."
 
 # 2026-12-01 Shimi: zoom map of Gav HaArava (the Arava divide) in the white space of every A4 figure
