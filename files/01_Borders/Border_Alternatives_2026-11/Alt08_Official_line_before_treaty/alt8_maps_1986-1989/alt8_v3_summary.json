@@ -1,0 +1,84 @@
+{
+ "length_km": 176.0,
+ "by_source_km": {
+  "trail_Har_HaNegev_East_1989": 49.7,
+  "trail_Eilat_area_1989": 48.1,
+  "trail_Negev_North_East_1986-87": 26.1,
+  "yahel_before_treaty": 13.6,
+  "trail_sheet14_1993": 7.8,
+  "sheet50k_Arvat_Yafruk_24-IV_1972": 7.4,
+  "Paran_24-I-II_50k_1987-88": 6.3,
+  "yotvata_before_treaty": 6.2,
+  "sheet50k_Yotvata_25-II_1990": 4.8,
+  "armistice_line_gap": 2.4,
+  "sheet50k_Beer_Menuha_24-II_1973": 0.1
+ },
+ "km_from_maps_1986_1989": 130.2,
+ "junction_jumps_m": [
+  [
+   "armistice_line_gap",
+   "trail_sheet14_1993",
+   115
+  ],
+  [
+   "trail_sheet14_1993",
+   "trail_Negev_North_East_1986-87",
+   106
+  ],
+  [
+   "trail_Negev_North_East_1986-87",
+   "trail_sheet14_1993",
+   65
+  ],
+  [
+   "trail_sheet14_1993",
+   "trail_Negev_North_East_1986-87",
+   50
+  ],
+  [
+   "trail_Negev_North_East_1986-87",
+   "trail_sheet14_1993",
+   89
+  ],
+  [
+   "trail_Negev_North_East_1986-87",
+   "trail_Har_HaNegev_East_1989",
+   256
+  ],
+  [
+   "Paran_24-I-II_50k_1987-88",
+   "sheet50k_Beer_Menuha_24-II_1973",
+   43
+  ],
+  [
+   "sheet50k_Beer_Menuha_24-II_1973",
+   "sheet50k_Arvat_Yafruk_24-IV_1972",
+   759
+  ],
+  [
+   "sheet50k_Arvat_Yafruk_24-IV_1972",
+   "yahel_before_treaty",
+   322
+  ],
+  [
+   "yahel_before_treaty",
+   "sheet50k_Arvat_Yafruk_24-IV_1972",
+   416
+  ],
+  [
+   "sheet50k_Arvat_Yafruk_24-IV_1972",
+   "sheet50k_Yotvata_25-II_1990",
+   417
+  ],
+  [
+   "sheet50k_Yotvata_25-II_1990",
+   "yotvata_before_treaty",
+   795
+  ],
+  [
+   "yotvata_before_treaty",
+   "trail_Eilat_area_1989",
+   122
+  ]
+ ]
+}

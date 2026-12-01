@@ -1,0 +1,46 @@
+{
+ "n": 620,
+ "length_km": 189.3,
+ "new_minus_arm_median_m": 46,
+ "share_east_gt100m_pct": 31.8,
+ "max_east_m": 1990,
+ "area_east_of_arm_km2": 25.3,
+ "area_west_of_arm_km2": 2.1,
+ "new_vs_1994_median_abs_m": 272,
+ "new_vs_prev7_median_abs_m": 23,
+ "new_vs_prev7_p90_abs_m": 103,
+ "share_changed_gt50m_pct": 26.1,
+ "prev7_area_east_of_arm_km2": 29.7,
+ "prev7_area_west_of_arm_km2": 1.1,
+ "note": "2026-12-01: base map line = alt 8 v3 (Survey of Israel maps 1986-1989 for 130 km); field-zone push unchanged",
+ "timeline": {
+  "19850418": {
+   "israeli_fields_green_ha": 392.0,
+   "zofar_green_ha": 0.0
+  },
+  "19870408": {
+   "israeli_fields_green_ha": 486.0,
+   "zofar_green_ha": 54.0
+  },
+  "19900227": {
+   "israeli_fields_green_ha": 536.0,
+   "zofar_green_ha": 51.0
+  },
+  "19930323": {
+   "israeli_fields_green_ha": 534.0,
+   "zofar_green_ha": 40.0
+  },
+  "19940206": {
+   "israeli_fields_green_ha": 496.0,
+   "zofar_green_ha": 64.0
+  },
+  "19960315": {
+   "israeli_fields_green_ha": 516.0,
+   "zofar_green_ha": 41.0
+  },
+  "19980305": {
+   "israeli_fields_green_ha": 495.0,
+   "zofar_green_ha": 20.0
+  }
+ }
+}

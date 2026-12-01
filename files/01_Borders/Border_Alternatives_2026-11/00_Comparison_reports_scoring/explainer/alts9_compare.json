@@ -1,0 +1,473 @@
+{
+ "names": {
+  "1": "קו המנדט (1942)",
+  "2": "מרכז העמק, מקורות זרים",
+  "3": "מרכז העמק, SRTM",
+  "4": "תלווג היסטורי",
+  "5": "תלווג, SRTM",
+  "6": "גבול השלום 1994",
+  "7": "קו שרון – מצב דה-פקטו בשטח",
+  "7a": "קו רשמי ישראלי טרם ההסכם",
+  "8": "קו שביתת הנשק 1949"
+ },
+ "vs1994": {
+  "1": {
+   "n": 593,
+   "median_abs_m": 542,
+   "mean_abs_m": 1053,
+   "std_abs_m": 1360,
+   "median_m": 127,
+   "max_east_m": 6471,
+   "max_west_m": -2086,
+   "within500_pct": 46.0,
+   "area_east_km2": 121.5,
+   "area_west_km2": 34.6
+  },
+  "2": {
+   "n": 621,
+   "median_abs_m": 1319,
+   "mean_abs_m": 2523,
+   "std_abs_m": 2711,
+   "median_m": 1006,
+   "max_east_m": 9215,
+   "max_west_m": -2920,
+   "within500_pct": 22.9,
+   "area_east_km2": 352.5,
+   "area_west_km2": 39.2
+  },
+  "3": {
+   "n": 621,
+   "median_abs_m": 2657,
+   "mean_abs_m": 3110,
+   "std_abs_m": 2374,
+   "median_m": 2028,
+   "max_east_m": 9413,
+   "max_west_m": -4116,
+   "within500_pct": 12.4,
+   "area_east_km2": 422.9,
+   "area_west_km2": 59.9
+  },
+  "4": {
+   "n": 621,
+   "median_abs_m": 879,
+   "mean_abs_m": 1237,
+   "std_abs_m": 1218,
+   "median_m": -137,
+   "max_east_m": 5903,
+   "max_west_m": -3866,
+   "within500_pct": 38.6,
+   "area_east_km2": 85.2,
+   "area_west_km2": 106.8
+  },
+  "5": {
+   "n": 621,
+   "median_abs_m": 435,
+   "mean_abs_m": 1453,
+   "std_abs_m": 2489,
+   "median_m": -54,
+   "max_east_m": 10179,
+   "max_west_m": -2167,
+   "within500_pct": 54.9,
+   "area_east_km2": 179.9,
+   "area_west_km2": 45.7
+  },
+  "7": {
+   "n": 621,
+   "median_abs_m": 271,
+   "mean_abs_m": 434,
+   "std_abs_m": 469,
+   "median_m": -24,
+   "max_east_m": 2234,
+   "max_west_m": -1874,
+   "within500_pct": 68.8,
+   "area_east_km2": 42.9,
+   "area_west_km2": 24.5
+  },
+  "7a": {
+   "n": 621,
+   "median_abs_m": 352,
+   "mean_abs_m": 514,
+   "std_abs_m": 508,
+   "median_m": -30,
+   "max_east_m": 2234,
+   "max_west_m": -2362,
+   "within500_pct": 60.4,
+   "area_east_km2": 41.9,
+   "area_west_km2": 37.8
+  },
+  "8": {
+   "n": 620,
+   "median_abs_m": 365,
+   "mean_abs_m": 514,
+   "std_abs_m": 469,
+   "median_m": -83,
+   "max_east_m": 1927,
+   "max_west_m": -2436,
+   "within500_pct": 60.0,
+   "area_east_km2": 37.4,
+   "area_west_km2": 42.2
+  }
+ },
+ "pairs": [
+  {
+   "a": "1",
+   "b": "2",
+   "n": 593,
+   "median": 1343,
+   "mean": 2228,
+   "std": 2444,
+   "p90": 6522,
+   "signed_median": -387
+  },
+  {
+   "a": "1",
+   "b": "3",
+   "n": 593,
+   "median": 2202,
+   "mean": 2825,
+   "std": 2246,
+   "p90": 6445,
+   "signed_median": -1362
+  },
+  {
+   "a": "1",
+   "b": "4",
+   "n": 593,
+   "median": 1029,
+   "mean": 1868,
+   "std": 2024,
+   "p90": 5259,
+   "signed_median": 409
+  },
+  {
+   "a": "1",
+   "b": "5",
+   "n": 593,
+   "median": 624,
+   "mean": 1857,
+   "std": 2471,
+   "p90": 6444,
+   "signed_median": 111
+  },
+  {
+   "a": "1",
+   "b": "6",
+   "n": 593,
+   "median": 542,
+   "mean": 1053,
+   "std": 1360,
+   "p90": 2813,
+   "signed_median": 127
+  },
+  {
+   "a": "1",
+   "b": "7",
+   "n": 593,
+   "median": 594,
+   "mean": 1096,
+   "std": 1476,
+   "p90": 2926,
+   "signed_median": 186
+  },
+  {
+   "a": "1",
+   "b": "7a",
+   "n": 593,
+   "median": 569,
+   "mean": 1097,
+   "std": 1502,
+   "p90": 3396,
+   "signed_median": 252
+  },
+  {
+   "a": "1",
+   "b": "8",
+   "n": 593,
+   "median": 574,
+   "mean": 1097,
+   "std": 1502,
+   "p90": 3369,
+   "signed_median": 291
+  },
+  {
+   "a": "2",
+   "b": "3",
+   "n": 621,
+   "median": 963,
+   "mean": 1178,
+   "std": 969,
+   "p90": 2459,
+   "signed_median": -340
+  },
+  {
+   "a": "2",
+   "b": "4",
+   "n": 621,
+   "median": 2598,
+   "mean": 3067,
+   "std": 2402,
+   "p90": 8065,
+   "signed_median": 2148
+  },
+  {
+   "a": "2",
+   "b": "5",
+   "n": 621,
+   "median": 1447,
+   "mean": 2691,
+   "std": 2887,
+   "p90": 8314,
+   "signed_median": 435
+  },
+  {
+   "a": "2",
+   "b": "6",
+   "n": 621,
+   "median": 1319,
+   "mean": 2523,
+   "std": 2711,
+   "p90": 8175,
+   "signed_median": 1006
+  },
+  {
+   "a": "2",
+   "b": "7",
+   "n": 621,
+   "median": 1522,
+   "mean": 2520,
+   "std": 2740,
+   "p90": 8499,
+   "signed_median": 987
+  },
+  {
+   "a": "2",
+   "b": "7a",
+   "n": 621,
+   "median": 1549,
+   "mean": 2514,
+   "std": 2741,
+   "p90": 8499,
+   "signed_median": 1061
+  },
+  {
+   "a": "2",
+   "b": "8",
+   "n": 620,
+   "median": 1578,
+   "mean": 2541,
+   "std": 2739,
+   "p90": 8430,
+   "signed_median": 1266
+  },
+  {
+   "a": "3",
+   "b": "4",
+   "n": 621,
+   "median": 3130,
+   "mean": 3417,
+   "std": 2191,
+   "p90": 6570,
+   "signed_median": 3130
+  },
+  {
+   "a": "3",
+   "b": "5",
+   "n": 621,
+   "median": 2246,
+   "mean": 2899,
+   "std": 2435,
+   "p90": 7336,
+   "signed_median": 1091
+  },
+  {
+   "a": "3",
+   "b": "6",
+   "n": 621,
+   "median": 2657,
+   "mean": 3110,
+   "std": 2374,
+   "p90": 6953,
+   "signed_median": 2028
+  },
+  {
+   "a": "3",
+   "b": "7",
+   "n": 621,
+   "median": 2622,
+   "mean": 3020,
+   "std": 2440,
+   "p90": 7138,
+   "signed_median": 1872
+  },
+  {
+   "a": "3",
+   "b": "7a",
+   "n": 621,
+   "median": 2430,
+   "mean": 2976,
+   "std": 2447,
+   "p90": 7140,
+   "signed_median": 2065
+  },
+  {
+   "a": "3",
+   "b": "8",
+   "n": 620,
+   "median": 2457,
+   "mean": 3009,
+   "std": 2452,
+   "p90": 7097,
+   "signed_median": 2082
+  },
+  {
+   "a": "4",
+   "b": "5",
+   "n": 621,
+   "median": 1054,
+   "mean": 2012,
+   "std": 2452,
+   "p90": 6021,
+   "signed_median": -252
+  },
+  {
+   "a": "4",
+   "b": "6",
+   "n": 621,
+   "median": 879,
+   "mean": 1237,
+   "std": 1218,
+   "p90": 2900,
+   "signed_median": -137
+  },
+  {
+   "a": "4",
+   "b": "7",
+   "n": 621,
+   "median": 769,
+   "mean": 1247,
+   "std": 1289,
+   "p90": 3178,
+   "signed_median": -160
+  },
+  {
+   "a": "4",
+   "b": "7a",
+   "n": 621,
+   "median": 609,
+   "mean": 1185,
+   "std": 1284,
+   "p90": 3012,
+   "signed_median": -51
+  },
+  {
+   "a": "4",
+   "b": "8",
+   "n": 620,
+   "median": 634,
+   "mean": 1185,
+   "std": 1284,
+   "p90": 3089,
+   "signed_median": 12
+  },
+  {
+   "a": "5",
+   "b": "6",
+   "n": 621,
+   "median": 435,
+   "mean": 1453,
+   "std": 2489,
+   "p90": 6254,
+   "signed_median": -54
+  },
+  {
+   "a": "5",
+   "b": "7",
+   "n": 621,
+   "median": 363,
+   "mean": 1304,
+   "std": 2326,
+   "p90": 5549,
+   "signed_median": -9
+  },
+  {
+   "a": "5",
+   "b": "7a",
+   "n": 621,
+   "median": 288,
+   "mean": 1244,
+   "std": 2338,
+   "p90": 5556,
+   "signed_median": 34
+  },
+  {
+   "a": "5",
+   "b": "8",
+   "n": 620,
+   "median": 260,
+   "mean": 1235,
+   "std": 2364,
+   "p90": 5703,
+   "signed_median": 71
+  },
+  {
+   "a": "6",
+   "b": "7",
+   "n": 621,
+   "median": 271,
+   "mean": 434,
+   "std": 469,
+   "p90": 1160,
+   "signed_median": 24
+  },
+  {
+   "a": "6",
+   "b": "7a",
+   "n": 621,
+   "median": 352,
+   "mean": 514,
+   "std": 508,
+   "p90": 1229,
+   "signed_median": 30
+  },
+  {
+   "a": "6",
+   "b": "8",
+   "n": 620,
+   "median": 365,
+   "mean": 514,
+   "std": 469,
+   "p90": 1133,
+   "signed_median": 83
+  },
+  {
+   "a": "7",
+   "b": "7a",
+   "n": 621,
+   "median": 2,
+   "mean": 95,
+   "std": 305,
+   "p90": 299,
+   "signed_median": 0
+  },
+  {
+   "a": "7",
+   "b": "8",
+   "n": 620,
+   "median": 62,
+   "mean": 177,
+   "std": 318,
+   "p90": 364,
+   "signed_median": 46
+  },
+  {
+   "a": "7a",
+   "b": "8",
+   "n": 620,
+   "median": 55,
+   "mean": 86,
+   "std": 90,
+   "p90": 234,
+   "signed_median": 35
+  }
+ ]
+}
