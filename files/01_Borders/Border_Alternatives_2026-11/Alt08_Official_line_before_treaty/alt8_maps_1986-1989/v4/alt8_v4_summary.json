@@ -1,0 +1,93 @@
+{
+ "rule": "latest pre-treaty map per stretch",
+ "length_km": 174.3,
+ "by_source_km": {
+  "trail_sheet17_1991": 50.0,
+  "trail_sheet14_1993": 34.0,
+  "trail_Eilat_area_1989": 21.5,
+  "sheet50k_Arvat_Yafruk_24-IV_1972": 21.3,
+  "sheet50k_Yotvata_25-II_1990": 21.0,
+  "sheet50k_Eilat_26-I-II_1992": 16.9,
+  "Paran_24-I-II_50k_1987-88": 5.3,
+  "armistice_line_gap": 2.4
+ },
+ "runs_N_km": [
+  [
+   "old",
+   540.1,
+   538.4
+  ],
+  [
+   "trail_sheet14_1993",
+   538.4,
+   510.1
+  ],
+  [
+   "trail_sheet17_1991",
+   509.8,
+   465.0
+  ],
+  [
+   "Paran_24-I-II_50k_1987-88",
+   465.0,
+   460.1
+  ],
+  [
+   "old",
+   460.0,
+   459.4
+  ],
+  [
+   "sheet50k_Arvat_Yafruk_24-IV_1972",
+   459.4,
+   440.1
+  ],
+  [
+   "sheet50k_Yotvata_25-II_1990",
+   439.9,
+   420.1
+  ],
+  [
+   "trail_Eilat_area_1989",
+   420.1,
+   400.0
+  ],
+  [
+   "sheet50k_Eilat_26-I-II_1992",
+   400.0,
+   384.1
+  ]
+ ],
+ "junction_jumps_m": [
+  [
+   "armistice_line_gap",
+   "trail_sheet14_1993",
+   115
+  ],
+  [
+   "trail_sheet14_1993",
+   "trail_sheet17_1991",
+   380
+  ],
+  [
+   "trail_sheet17_1991",
+   "Paran_24-I-II_50k_1987-88",
+   92
+  ],
+  [
+   "Paran_24-I-II_50k_1987-88",
+   "sheet50k_Arvat_Yafruk_24-IV_1972",
+   850
+  ],
+  [
+   "sheet50k_Arvat_Yafruk_24-IV_1972",
+   "sheet50k_Yotvata_25-II_1990",
+   417
+  ],
+  [
+   "trail_Eilat_area_1989",
+   "sheet50k_Eilat_26-I-II_1992",
+   46
+  ]
+ ]
+}

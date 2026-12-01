@@ -41,6 +41,21 @@ def D(a):
         a.imshow(rgba(G89+f+'_ITM.tif',True),extent=EXT,zorder=3)
     for k,ms in MASK.items():
         for m in ms: a.contour(m.astype(float),levels=[.5],extent=EXT,origin='upper',colors=[col[k]],linewidths=1.5,linestyles=[(0,(4,2))],zorder=5)
-    for k,c in col.items(): plotline(a,S[S.g==k],c,3.0,z=7)
+    # continuous line: order pieces N->S, merge consecutive pieces of the same colour, and join each run to the next one (no gaps)
+    from shapely.geometry import LineString as _LS
+    pcs=[]
+    for _,r in S.iterrows():
+        for q in getattr(r.geometry,'geoms',[r.geometry]):
+            c=list(q.coords); c=c if c[0][1]>=c[-1][1] else c[::-1]; pcs.append((c[0][1],r.g,c))
+    pcs.sort(key=lambda t:-t[0])
+    runs=[]
+    for _,g,c in pcs:
+        if runs and runs[-1][0]==g: runs[-1][1].extend(c)
+        else: runs.append([g,list(c)])
+    for i in range(len(runs)-1): runs[i][1].append(runs[i+1][1][0])
+    import geopandas as _gpd
+    for k,c in col.items():
+        L=[_LS(cc) for g,cc in runs if g==k]
+        if L: plotline(a,_gpd.GeoDataFrame(geometry=L,crs=2039),c,3.0,z=7)
 D(a); zoom(fig,a,D)
 places(a); scalebar(a); save(fig,'alt8')
