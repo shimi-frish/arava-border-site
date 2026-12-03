@@ -199,3 +199,5 @@ mark{background:#ffe58f;padding:0}
   .altbar button{padding:5px 8px;font-size:14px}
   .altcard{bottom:8px;left:8px;right:8px;width:auto;max-height:40%}
 }
+.proxygrp>.ghead{font-weight:500;color:#6b5200}
+.proxygrp>.ghead .gname::before{content:"↳ "}

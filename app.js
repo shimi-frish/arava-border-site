@@ -135,6 +135,7 @@ function refresh(){
     else if(l.leaf && map.hasLayer(l.leaf)) map.removeLayer(l.leaf);
   });
   $$('#tree [data-id]').forEach(function(row){ var it=row._it; row.classList.toggle('dim',!effOn(it)&&it.on); });
+  syncProxies();
 }
 function zoomTo(l){
   var b=null;
@@ -241,18 +242,64 @@ $('#btnDefault').onclick=function(){ ORDER.forEach(function(l){ l.on=l.def; l.cb
 $('#lsearch').oninput=function(){
   var q=this.value.trim().toLowerCase();
   ORDER.forEach(function(l){ var hit=!q || l.name.toLowerCase().indexOf(q)>=0 || (l.src||'').toLowerCase().indexOf(q)>=0; l.el.classList.toggle('hidden',!hit); l.el.nextSibling.classList.toggle('hidden',!hit); });
+  PROXIES.forEach(function(x){ var hit=!q || x.l.name.toLowerCase().indexOf(q)>=0 || (x.l.src||'').toLowerCase().indexOf(q)>=0; x.row.classList.toggle('hidden',!hit); });
+  $$('.proxygrp').forEach(function(e){ var any=$$('.lyr:not(.hidden)',e).length>0; e.classList.toggle('hidden',!any); if(q&&any) e.classList.remove('closed'); });
   GROUPS.slice().reverse().forEach(function(g){ var any=$$('.lyr:not(.hidden)',g.el).length>0; g.el.classList.toggle('hidden',!any); if(q&&any) g.el.classList.remove('closed'); });
 };
 /* ---------------- ready-made views per border alternative ---------------- */
 var PRESETS = window.__PRESETS || [];
 var BYNAME={}; ORDER.forEach(function(l){ BYNAME[nk(l.name)]=l; });
 var ARAVA=[[29.45,34.85],[31.6,35.62]];
+/* each alternative's group in the layer menu also lists its source maps ("מקורות ושכבות רקע") and the
+   other alternatives it is compared with, as shortcuts to the same layers (like the MASTER project) */
+var ALTG={}, PROXIES=[];
+GROUPS.forEach(function(g){ var m=/^חלופה (\d+) /.exec(g.g); if(m && g.parent && !g.parent.parent) ALTG[m[1]]=g; });
+function inside(l,g){ var q=l.parent; while(q){ if(q===g) return true; q=q.parent; } return false; }
+function inAnyAlt(l){ for(var k in ALTG){ if(inside(l,ALTG[k])) return true; } return false; }
+function setOn(l,on){ l.on=on; l.cb.checked=on; if(on){ var p=l.parent; while(p){ if(!p.on){ p.on=true; p.cb.checked=true; } p=p.parent; } } refresh(); }
+function syncProxies(){ (PROXIES||[]).forEach(function(x){ x.cb.checked=!!x.l.on; }); }
+function proxyRow(l){
+  var row=document.createElement('div'); row.className='lyr proxy'; row.dataset.id=l.id; row._it=l;
+  row.title='השכבה נמצאת גם בקבוצה: '+grpPath(l);
+  row.innerHTML='<input type="checkbox"'+(l.on?' checked':'')+'>'+swatch(l)+'<span class="nm">'+esc(l.name)+'</span><button class="info-b" title="מידע על השכבה">ⓘ</button><span class="acts"><button class="z" title="התמקדות בשכבה">⌖</button></span>';
+  var c=$('input',row);
+  c.onchange=function(){ setOn(l,c.checked); };
+  $('.nm',row).onclick=function(){ c.checked=!c.checked; c.onchange(); };
+  $('.z',row).onclick=function(){ if(!l.on){ c.checked=true; c.onchange(); } zoomTo(l); };
+  $('.info-b',row).onclick=function(e){ e.stopPropagation(); openInfo(l); };
+  PROXIES.push({l:l,cb:c,row:row}); return row;
+}
+function proxyGroup(ag,title,layers){
+  if(!layers.length) return null;
+  var g=document.createElement('div'); g.className='grp proxygrp closed';
+  g.innerHTML='<div class="ghead"><span class="caret">▼</span><span class="gname">'+esc(title)+'</span> <small class="muted">('+layers.length+')</small></div><div class="gbody"></div>';
+  $('.ghead',g).onclick=function(){ g.classList.toggle('closed'); };
+  var gb=$('.gbody',g); layers.forEach(function(l){ gb.appendChild(proxyRow(l)); });
+  $('.gbody',ag.el).appendChild(g); return g;
+}
+PRESETS.forEach(function(p){
+  var ag=ALTG[p.k]; if(!ag) return; var src=[], cmp=[];
+  p.layers.forEach(function(n){ var l=BYNAME[nk(n.charAt(0)==='-'?n.slice(1):n)]; if(!l || inside(l,ag)) return; (inAnyAlt(l)?cmp:src).push(l); });
+  ag.srcEl=proxyGroup(ag,'מקורות ושכבות רקע',src); ag.cmpEl=proxyGroup(ag,'חלופות אחרות להשוואה',cmp);
+});
+function scrollTreeTo(el){
+  var c=el.parentElement; while(c && c!==document.body && !(c.scrollHeight>c.clientHeight && /(auto|scroll)/.test(getComputedStyle(c).overflowY))) c=c.parentElement;
+  if(c && c!==document.body) c.scrollTop+=el.getBoundingClientRect().top-c.getBoundingClientRect().top-6;
+}
 function applyPreset(p){
   // a name starting with '-' is listed in the card but starts switched off
   var want={}, all=[]; p.layers.forEach(function(n){ var off=n.charAt(0)==='-'; var l=BYNAME[nk(off?n.slice(1):n)]; if(l){ all.push(l); if(!off) want[l.id]=l; } });
   ORDER.forEach(function(l){ if(l.isBase) return; l.on=!!want[l.id]; l.cb.checked=l.on; });
+  // menu: collapse everything, then open only this alternative's group (with its sources)
   GROUPS.forEach(function(g){ g.on=true; g.cb.checked=true; g.el.classList.add('closed'); });
-  all.forEach(function(l){ var q=l.parent; while(q){ q.el.classList.remove('closed'); q=q.parent; } });
+  $$('.proxygrp').forEach(function(e){ e.classList.add('closed'); });
+  var ag=ALTG[p.k], top=ag||(ALTG['1']&&ALTG['1'].parent);
+  for(var q=ag||top; q; q=q.parent) q.el.classList.remove('closed');
+  if(ag){
+    if(ag.srcEl) ag.srcEl.classList.remove('closed');
+    all.forEach(function(l){ if(inside(l,ag)){ for(var q=l.parent; q && q!==ag; q=q.parent) q.el.classList.remove('closed'); } });
+  }
+  if(top) setTimeout(function(){ scrollTreeTo((ag||top).el); },0);
   var bk=p.base||'osm'; if($('#basemap').value!==bk){ $('#basemap').value=bk; setBase(bk); }
   refresh(); map.fitBounds(ARAVA);
   $$('#altbar button').forEach(function(b){ b.classList.toggle('on',b.dataset.k===p.k); });
