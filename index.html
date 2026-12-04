@@ -53,10 +53,11 @@
   <!-- DOCS -->
   <section id="tab-docs" class="tab">
     <div class="page">
-      <h2>דוחות</h2>
-      <div id="docList" class="cards"></div>
-      <h2>איורים ותרשימים</h2>
-      <div id="gallery" class="gallery"></div>
+      <div id="story" class="story"></div>
+      <div id="docWrap" hidden><h2>דוחות</h2>
+      <div id="docList" class="cards"></div></div>
+      <details id="moreFigs" class="morefigs"><summary>כל שאר האיורים בפרויקט, לפי תיקייה (מפות היסטוריות, מקורות וגרסאות ביניים)</summary>
+      <div id="gallery" class="gallery"></div></details>
     </div>
   </section>
 
@@ -95,7 +96,7 @@
       <p>האתר מציג את תוכן תיקיית הפרויקט <b>Israel-Jordan-Arava</b> ואת פרויקט ה-QGIS הראשי (<code>Israel_Jordan_Arava_MASTER.qgz</code>) למי שאין לו QGIS.</p>
       <ul>
         <li><b>מפה</b> – כל השכבות של פרויקט ה-MASTER, באותן קבוצות, שמות וצבעים. השכבות שמסומנות כאן כברירת מחדל הן אלה שמוצגות בפרויקט. לחיצה על ישות במפה מציגה את המאפיינים שלה.</li>
-        <li><b>דוחות ואיורים</b> – הדוחות (PDF) והאיורים שהופקו במהלך העבודה.</li>
+        <li><b>דוחות ואיורים</b> – עיקרי הממצאים והאיורים המרכזיים, מסודרים לפי פרקי העבודה: העמק, תשע החלופות, ההשוואה ביניהן והשוואה לפי חמשת הקטעים א–ה. בסוף הלשונית: כל שאר האיורים בפרויקט.</li>
         <li><b>קטלוג ומידע</b> – לכל שכבה: מה זה, מה רואים בה, המקור, שיטת ההכנה והדיוק. אפשר להדפיס או לשמור כ-PDF.</li>
         <li><b>קבצים ותיקיות</b> – עץ התיקיות המלא (ללא הארכיון). קבצי PDF, תמונות, טקסט וטבלאות נפתחים לצפייה; שכבות GIS נפתחות במפה וניתנות להורדה כ-GeoJSON.</li>
       </ul>
@@ -119,10 +120,11 @@
 
 <script src="lib/leaflet/leaflet.js"></script>
 <script src="lib/proj4.js"></script>
-<script src="data/config.js?v=20261126e"></script>
-<script src="data/files.js?v=20261126e"></script>
-<script src="data/meta.js?v=20261126e"></script>
-<script src="data/presets.js?v=20261126e"></script>
-<script src="app.js?v=20261126e"></script>
+<script src="data/config.js?v=20261204a"></script>
+<script src="data/files.js?v=20261204a"></script>
+<script src="data/meta.js?v=20261204a"></script>
+<script src="data/presets.js?v=20261204a"></script>
+<script src="data/story.js?v=20261204a"></script>
+<script src="app.js?v=20261204a"></script>
 </body>
 </html>

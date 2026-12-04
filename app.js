@@ -1,6 +1,7 @@
 /* Israel–Jordan Arava project viewer. Plain JS + Leaflet, works from file:// and from any static host. */
 (function(){
 'use strict';
+var HASH0 = location.hash || '';
 var CFG = window.__CFG || {tree:[],raster:{},vector:{}};
 var FILES = window.__FILES || {name:'root',dirs:[],files:[]};
 /* PDF/Word files are kept out of the public repository (.gitignore): on the public site hide their links so they are not broken.
@@ -439,13 +440,43 @@ function initFiles(){
 }
 
 /* ---------------- docs & gallery ---------------- */
+var STORY=window.__STORY||null, HIDE=((STORY&&STORY.hide)||[]).map(function(r){ return new RegExp(r); });
+function storyFig(it){
+  var fig=document.createElement('figure'); fig.className='sfig';
+  fig.innerHTML='<img loading="lazy" src="'+enc(it.img)+'" alt="'+esc(it.cap)+'"><figcaption>'+esc(it.cap)+'</figcaption>';
+  fig.onclick=function(){ var nm=it.img.split('/').pop(); openViewer({name:nm},enc(it.img),'image'); $('#vtitle').textContent=it.cap.length>90?it.cap.slice(0,88)+'…':it.cap; $('#vbody').insertAdjacentHTML('afterbegin','<div class="imgdesc">'+esc(it.cap)+'</div>'); };
+  return fig;
+}
+function storyFigs(items){ var g=document.createElement('div'); g.className='sfigs'; items.forEach(function(it){ g.appendChild(storyFig(it)); }); return g; }
+function initStory(){
+  var host=$('#story'); if(!host||!STORY) return; host.innerHTML='';
+  var f=STORY.findings, box=document.createElement('section'); box.className='sfind';
+  box.innerHTML='<h2>'+esc(f.t)+'</h2>'+f.p.map(function(t){return '<p>'+esc(t)+'</p>';}).join('')+'<ul>'+f.b.map(function(t){return '<li>'+t+'</li>';}).join('')+'</ul><p class="muted">'+esc(f.note)+'</p>';
+  var toc=document.createElement('nav'); toc.className='stoc'; toc.innerHTML=STORY.chapters.map(function(c){ return '<a href="#" data-c="'+c.id+'">'+esc(c.t)+'</a>'; }).join('');
+  box.appendChild(toc); host.appendChild(box);
+  STORY.chapters.forEach(function(c){
+    var sec=document.createElement('section'); sec.className='schap'; sec.id='ch_'+c.id;
+    sec.innerHTML='<h2>'+esc(c.t)+'</h2>'+c.p.map(function(t){return '<p>'+esc(t)+'</p>';}).join('');
+    if(c.secs){ sec.insertAdjacentHTML('beforeend','<div class="stabw"><table class="stab"><thead><tr><th>קטע</th><th>שם</th><th>מקומות</th><th>ק"מ מים המלח</th><th>מה מאפיין אותו</th></tr></thead><tbody>'+c.secs.map(function(r){ return '<tr><td class="sk">'+esc(r[0])+'</td><td>'+esc(r[1])+'</td><td>'+esc(r[2])+'</td><td><bdi>'+esc(r[3])+'</bdi></td><td>'+esc(r[4])+'</td></tr>'; }).join('')+'</tbody></table></div>'); }
+    if(c.items) sec.appendChild(storyFigs(c.items));
+    if(c.alts) c.alts.forEach(function(a){
+      var d=document.createElement('div'); d.className='salt';
+      d.innerHTML='<div class="sah"><span class="san">'+esc(a.k)+'</span><span class="sat">'+esc(a.t)+'</span><button class="btn sm">הצגה במפה</button></div><div class="sad"><b>העיקרון:</b> '+esc(a.principle)+' <b>המקור:</b> '+esc(a.source)+'</div>';
+      $('.btn',d).onclick=function(){ var p=PRESETS.filter(function(x){return x.k===a.k;})[0]; showTab('map'); if(p) applyPreset(p); };
+      d.appendChild(storyFigs(a.items)); sec.appendChild(d);
+    });
+    if(c.b) sec.insertAdjacentHTML('beforeend','<h3>תובנות</h3><ul class="sins">'+c.b.map(function(t){return '<li>'+t+'</li>';}).join('')+'</ul>');
+    host.appendChild(sec);
+  });
+  $$('a',toc).forEach(function(a){ a.onclick=function(e){ e.preventDefault(); var t=$('#ch_'+a.dataset.c); if(t) t.scrollIntoView({behavior:'smooth',block:'start'}); }; });
+}
 function initDocs(){
+  initStory();
   var docs=ALLF.filter(function(f){ return (f.view==='pdf') || (f.view==='download' && /\.docx$/i.test(f.name)); });
   // group pdf+docx with same base name
   var by={}; docs.forEach(function(f){ var k=f.dir+'/'+f.name.replace(/\.(pdf|docx)$/i,''); (by[k]=by[k]||[]).push(f); });
   var keys=Object.keys(by).sort(function(a,b){ var A=/before_David/.test(a), B=/before_David/.test(b); if(A!==B) return A?1:-1; var ma=Math.max.apply(null,by[a].map(function(f){return f.mtime||0;})), mb=Math.max.apply(null,by[b].map(function(f){return f.mtime||0;})); return mb-ma; });
-  var el=$('#docList'); el.innerHTML='';
-  if(!docs.length) el.innerHTML='<p class="muted">הדוחות אינם מפורסמים באתר כרגע.</p>';
+  var el=$('#docList'); el.innerHTML=''; $('#docWrap').hidden=!docs.length;
   keys.forEach(function(k){
     var fs=by[k], pdf=fs.filter(function(f){return f.view==='pdf';})[0], doc=fs.filter(function(f){return /\.docx$/i.test(f.name);})[0], f0=pdf||doc;
     var old=/before_David/.test(k);
@@ -455,7 +486,7 @@ function initDocs(){
     if(pdf) $('.v',c).onclick=function(){ openViewer(pdf,enc(pdf.url),'pdf'); };
     el.appendChild(c);
   });
-  var seen={}, imgs=ALLF.filter(function(f){ if(f.view!=='image') return false; var k=f.name.replace(/['_]/g,'')+'|'+f.size; if(seen[k]) return false; seen[k]=1; return !/_grid_check|_work/.test(f.dir); });
+  var seen={}, imgs=ALLF.filter(function(f){ if(f.view!=='image') return false; var k=f.name.replace(/['_]/g,'')+'|'+f.size; if(seen[k]) return false; seen[k]=1; if(HIDE.some(function(r){ return r.test(f.url||''); })) return false; return !/_grid_check|_work/.test(f.dir); });
   var groups={}; imgs.forEach(function(f){ var g=f.dir.split('/').slice(0,2).join(' / ')||'ראשי'; (groups[g]=groups[g]||[]).push(f); });
   var gal=$('#gallery'); gal.innerHTML='';
   Object.keys(groups).sort(function(a,b){ var A=a.indexOf('06_')===0, B=b.indexOf('06_')===0; if(A!==B) return A?-1:1; return a<b?-1:1; }).forEach(function(g){
@@ -494,5 +525,5 @@ function initCatalog(){
 (function(){ var nV=ORDER.filter(function(l){return l.type==='vector';}).length, nR=ORDER.filter(function(l){return l.type==='raster';}).length;
   $('#buildInfo').textContent='בנוי מתוך Israel_Jordan_Arava_MASTER.qgz: '+nV+' שכבות וקטוריות, '+nR+' שכבות רסטר, '+ALLF.length+' קבצים בעץ התיקיות. עודכן: '+(CFG.built||'')+'.'; })();
 
-var h=(location.hash||'').replace('#',''); if(/^alt/.test(h)) h='map'; showTab(['map','docs','files','catalog','about'].indexOf(h)>=0?h:'map');
+var h=HASH0.replace('#',''); if(/^alt/.test(h)) h='map'; showTab(['map','docs','files','catalog','about'].indexOf(h)>=0?h:'map');
 })();
