@@ -232,3 +232,5 @@ mark{background:#ffe58f;padding:0}
 .morefigs{margin-top:10px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 12px}
 .morefigs>summary{cursor:pointer;font-weight:600;padding:4px 0}
 @media (max-width:600px){ .sfig img{height:170px} .sfigs{grid-template-columns:1fr 1fr} }
+.altbar button.qa{margin-right:8px;font-size:14px}
+.altbar button.qa.on{background:#ffe600;border-color:#c9b400;color:#222}

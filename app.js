@@ -68,6 +68,12 @@ ORDER.forEach(function(l){ if(l.type==='xyz'){ l.isBase=true; } });
 var N=ORDER.length;
 ORDER.forEach(function(l,i){ var p=map.createPane('p_'+l.id); p.style.zIndex=String(300+(N-i)); });
 
+/* QA "highlighter" mode: lines traced from a source map drawn as a wide semi-transparent yellow marker (multiply blend), so the map symbol below stays visible */
+var QA=false, QA_W={'1':400,'2':200,'3':150,'7':300};  // marker width in metres on the ground, per alternative
+ORDER.forEach(function(l){ var m=/^חלופה ([1237]):/.exec(l.name||''); if(m && l.type==='vector' && l.geom==='Line') l.qaW=QA_W[m[1]]; });
+function mPerPx(){ var c=map.getSize().divideBy(2); return map.distance(map.containerPointToLatLng(c), map.containerPointToLatLng(c.add([100,0])))/100; }
+function qaStyle(l){ return {color:'#ffe600',opacity:0.65,weight:Math.max(6,Math.min(60,l.qaW/mPerPx())),lineCap:'round',lineJoin:'round',dashArray:null,fill:false}; }
+function qaApply(l){ var p=map.getPane('p_'+l.id); if(p) p.style.mixBlendMode=(QA&&l.qaW)?'multiply':''; }
 function wpx(w){ if(w==null) return 1.5; return Math.max(0.6,Math.min(6,w*0.6)); }
 function dashOf(d){ return d==='dash'?'6 4':d==='dot'?'1 4':d==='dash dot'?'6 3 1 3':d==='markerline'?'2 6':null; }
 function styleOf(s){
@@ -100,7 +106,7 @@ function buildVector(l){
   var g=L.geoJSON(l.data,{
     pane:pane,
     filter:function(f){ return !l.cats || featStyle(l,f)!==null; },
-    style:function(f){ var s=featStyle(l,f)||{}; s.renderer=rend; s.pane=pane; if(opac<1){ if(s.opacity!=null)s.opacity*=opac; if(s.fillOpacity!=null)s.fillOpacity*=opac;} return s; },
+    style:function(f){ var s=(QA&&l.qaW)?qaStyle(l):(featStyle(l,f)||{}); s.renderer=rend; s.pane=pane; if(opac<1){ if(s.opacity!=null)s.opacity*=opac; if(s.fillOpacity!=null)s.fillOpacity*=opac;} return s; },
     pointToLayer:function(f,ll){ var s=featStyle(l,f)||{}; s.renderer=rend; s.pane=pane; return L.circleMarker(ll,s); },
     onEachFeature:function(f,lay){
       lay.on('click',function(e){ L.popup({maxWidth:380}).setLatLng(e.latlng).setContent(popupHtml(l,f)).openOn(map); });
@@ -317,10 +323,12 @@ function applyPreset(p){
   if(!PRESETS.length) return;
   var bar=document.createElement('div'); bar.id='altbar'; bar.className='altbar';
   bar.innerHTML='<span class="al">הצגת חלופה:</span>'+PRESETS.map(function(p){ return '<button data-k="'+esc(p.k)+'" title="'+esc(p.t)+'">'+(p.k==='all'?'כל החלופות':esc(p.k))+'</button>'; }).join('');
+  bar.insertAdjacentHTML('beforeend','<button id="qaBtn" class="qa" title="קווים שנקלטו ממפה (חלופות 1, 2, 3, 7) יוצגו כמרקר צהוב חצי שקוף, כך שהסימבול במפת המקור נשאר גלוי מתחתיו – לבקרת הקליטה">🖍 מרקר לבקרת קליטה</button>');
   var card=document.createElement('div'); card.id='altcard'; card.className='altcard'; card.hidden=true;
   var host=$('#tab-map'); host.appendChild(bar); host.appendChild(card);
   L.DomEvent.disableClickPropagation(bar); L.DomEvent.disableClickPropagation(card); L.DomEvent.disableScrollPropagation(card);
-  $$('button',bar).forEach(function(b){ b.onclick=function(){ var p=PRESETS.filter(function(x){return x.k===b.dataset.k;})[0]; if(p) applyPreset(p); }; });
+  $$('button[data-k]',bar).forEach(function(b){ b.onclick=function(){ var p=PRESETS.filter(function(x){return x.k===b.dataset.k;})[0]; if(p) applyPreset(p); }; });
+  $('#qaBtn').onclick=function(){ setQA(!QA); };
   var m=/^#alt(\w+)$/.exec(location.hash||''); var p0=m && PRESETS.filter(function(x){return x.k===m[1];})[0];
   applyPreset(p0 || PRESETS.filter(function(x){return x.k==='all';})[0] || PRESETS[0]);
 })();
@@ -526,4 +534,10 @@ function initCatalog(){
   $('#buildInfo').textContent='בנוי מתוך Israel_Jordan_Arava_MASTER.qgz: '+nV+' שכבות וקטוריות, '+nR+' שכבות רסטר, '+ALLF.length+' קבצים בעץ התיקיות. עודכן: '+(CFG.built||'')+'.'; })();
 
 var h=HASH0.replace('#',''); if(/^alt/.test(h)) h='map'; showTab(['map','docs','files','catalog','about'].indexOf(h)>=0?h:'map');
+function setQA(on){
+  QA=on; var b=$('#qaBtn'); if(b) b.classList.toggle('on',QA);
+  ORDER.forEach(function(l){ if(!l.qaW) return; qaApply(l); if(l.leaf){ if(map.hasLayer(l.leaf)) map.removeLayer(l.leaf); l.leaf=null; } });
+  refresh();
+}
+map.on('zoomend',function(){ if(!QA) return; ORDER.forEach(function(l){ if(l.qaW && l.leaf && l.leaf.setStyle) l.leaf.setStyle(function(){ return qaStyle(l); }); }); });
 })();
