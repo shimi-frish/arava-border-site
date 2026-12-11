@@ -25,7 +25,7 @@ function showTab(name){
   $$('.tabs button').forEach(function(b){b.classList.toggle('on',b.dataset.tab===name);});
   $$('.tab').forEach(function(t){t.classList.toggle('on',t.id==='tab-'+name);});
   if(name==='map' && map) setTimeout(function(){map.invalidateSize();},50);
-  if(!tabInit[name]){tabInit[name]=1; if(name==='docs')initDocs(); if(name==='files')initFiles(); if(name==='catalog')initCatalog();}
+  if(!tabInit[name]){tabInit[name]=1; if(name==='docs')initDocs(); if(name==='files')initFiles(); if(name==='catalog')initCatalog(); if(name==='lit')initLit();}
   try{ if(!(name==='map' && /^#alt/.test(location.hash))) history.replaceState(null,'','#'+name);}catch(e){}
 }
 $$('.tabs button').forEach(function(b){b.onclick=function(){showTab(b.dataset.tab);};});
@@ -529,11 +529,32 @@ function initCatalog(){
   $('#cprint').onclick=function(){ window.print(); };
 }
 
+/* ---------------- literature ---------------- */
+function initLit(){
+  var L=window.__LIT||{intro:'',items:[]};
+  $('#litIntro').textContent=L.intro||'';
+  var items=(L.items||[]).slice().sort(function(a,b){return (a.authors||'').localeCompare(b.authors||'')||(a.year-b.year);});
+  function draw(q){
+    q=(q||'').trim().toLowerCase();
+    var sh=items.filter(function(it){ return !q || [it.authors,it.title,it.container,it.summary,(it.tags||[]).join(' ')].join(' ').toLowerCase().indexOf(q)>=0; });
+    $('#litCount').textContent=sh.length+' מתוך '+items.length;
+    $('#litList').innerHTML=sh.map(function(it){
+      return '<div class="card lit" id="lit-'+esc(it.id)+'">'+
+        '<div class="cite" dir="ltr">'+esc(it.authors)+' ('+esc(String(it.year))+'). <b>'+esc(it.title)+'</b>. '+esc(it.container||'')+'.</div>'+
+        (it.tags&&it.tags.length?'<div class="tags">'+it.tags.map(function(t){return '<span class="tag">'+esc(t)+'</span>';}).join('')+'</div>':'')+
+        '<p class="prose">'+esc(it.summary||'')+'</p>'+
+        '<div class="row">'+(it.url?'<a class="btn" href="'+esc(it.url)+'" target="_blank" rel="noopener">למקור (גישה חופשית)</a>':'')+
+        (it.license?'<span class="meta">רישיון: '+esc(it.license)+'</span>':'')+'</div></div>';
+    }).join('');
+  }
+  $('#litSearch').oninput=function(){draw(this.value);}; draw('');
+}
+
 /* about info */
 (function(){ var nV=ORDER.filter(function(l){return l.type==='vector';}).length, nR=ORDER.filter(function(l){return l.type==='raster';}).length;
   $('#buildInfo').textContent='בנוי מתוך Israel_Jordan_Arava_MASTER.qgz: '+nV+' שכבות וקטוריות, '+nR+' שכבות רסטר, '+ALLF.length+' קבצים בעץ התיקיות. עודכן: '+(CFG.built||'')+'.'; })();
 
-var h=HASH0.replace('#',''); if(/^alt/.test(h)) h='map'; showTab(['map','docs','files','catalog','about'].indexOf(h)>=0?h:'map');
+var h=HASH0.replace('#',''); if(/^alt/.test(h)) h='map'; showTab(['map','docs','files','catalog','lit','about'].indexOf(h)>=0?h:'map');
 function setQA(on){
   QA=on; var b=$('#qaBtn'); if(b) b.classList.toggle('on',QA);
   ORDER.forEach(function(l){ if(!l.qaW) return; qaApply(l); if(l.leaf){ if(map.hasLayer(l.leaf)) map.removeLayer(l.leaf); l.leaf=null; } });

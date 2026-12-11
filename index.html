@@ -6,7 +6,7 @@
 <title>גבול ישראל–ירדן בערבה</title>
 <meta name="description" content="מפה, דוחות וקבצים של פרויקט גבול ישראל–ירדן בערבה">
 <link rel="stylesheet" href="lib/leaflet/leaflet.css">
-<link rel="stylesheet" href="style.css?v=20261210qa">
+<link rel="stylesheet" href="style.css?v=20261211lit">
 </head>
 <body>
 <header class="top">
@@ -20,6 +20,7 @@
     <button data-tab="docs">דוחות ואיורים</button>
     <button data-tab="files">קבצים ותיקיות</button>
     <button data-tab="catalog">קטלוג ומידע</button>
+    <button data-tab="lit">ספרות ומקורות</button>
     <button data-tab="about">אודות</button>
   </nav>
 </header>
@@ -88,6 +89,16 @@
     </div>
   </section>
 
+  <!-- LITERATURE -->
+  <section id="tab-lit" class="tab">
+    <div class="page">
+      <h2>ספרות ומקורות</h2>
+      <p class="prose" id="litIntro"></p>
+      <div class="catbar"><input id="litSearch" type="search" placeholder="חיפוש (מחבר, כותרת, נושא…)"><span id="litCount" class="muted"></span></div>
+      <div id="litList" class="litlist"></div>
+    </div>
+  </section>
+
   <!-- ABOUT -->
   <section id="tab-about" class="tab">
     <div class="page prose">
@@ -98,6 +109,7 @@
         <li><b>מפה</b> – כל השכבות של פרויקט ה-MASTER, באותן קבוצות, שמות וצבעים. השכבות שמסומנות כאן כברירת מחדל הן אלה שמוצגות בפרויקט. לחיצה על ישות במפה מציגה את המאפיינים שלה.</li>
         <li><b>דוחות ואיורים</b> – עיקרי הממצאים והאיורים המרכזיים, מסודרים לפי פרקי העבודה: העמק, תשע החלופות, ההשוואה ביניהן והשוואה לפי חמשת הקטעים א–ה. בסוף הלשונית: כל שאר האיורים בפרויקט.</li>
         <li><b>קטלוג ומידע</b> – לכל שכבה: מה זה, מה רואים בה, המקור, שיטת ההכנה והדיוק. אפשר להדפיס או לשמור כ-PDF.</li>
+        <li><b>ספרות ומקורות</b> – המאמרים והספרים שהמחקר מתבסס עליהם: ציטוט מלא, קישור למקור ותקציר קצר.</li>
         <li><b>קבצים ותיקיות</b> – עץ התיקיות המלא (ללא הארכיון). קבצי PDF, תמונות, טקסט וטבלאות נפתחים לצפייה; שכבות GIS נפתחות במפה וניתנות להורדה כ-GeoJSON.</li>
       </ul>
       <h3>הערות על הדיוק</h3>
@@ -125,6 +137,7 @@
 <script src="data/meta.js?v=20261204a"></script>
 <script src="data/presets.js?v=20261204a"></script>
 <script src="data/story.js?v=20261204a"></script>
-<script src="app.js?v=20261210qa"></script>
+<script src="data/literature.js?v=20261211a"></script>
+<script src="app.js?v=20261211lit"></script>
 </body>
 </html>
