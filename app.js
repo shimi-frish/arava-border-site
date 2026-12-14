@@ -100,10 +100,10 @@ function popupHtml(l,f){
 var pending={};
 window.__V=function(id,gj){ var l=LAYERS[id]; if(!l) return; l.data=gj; var cb=pending[id]; delete pending[id]; if(cb) cb(); };
 function loadScript(src,onerr){ var s=document.createElement('script'); s.src=src; s.onerror=onerr; document.body.appendChild(s); }
-function buildVector(l){
-  var pane='p_'+l.id, rend=L.canvas({pane:pane,padding:0.3,tolerance:4});
+function buildVector(l,data,rend){
+  var pane='p_'+l.id; rend=rend||L.canvas({pane:pane,padding:0.3,tolerance:4});
   var opac=l.op==null?1:l.op;
-  var g=L.geoJSON(l.data,{
+  var g=L.geoJSON(data||l.data,{
     pane:pane,
     filter:function(f){ return !l.cats || featStyle(l,f)!==null; },
     style:function(f){ var s=(QA&&l.qaW)?qaStyle(l):(featStyle(l,f)||{}); s.renderer=rend; s.pane=pane; if(opac<1){ if(s.opacity!=null)s.opacity*=opac; if(s.fillOpacity!=null)s.fillOpacity*=opac;} return s; },
@@ -113,7 +113,51 @@ function buildVector(l){
       if(l.label && f.properties){ var t=f.properties[l.label.field]; if(t!=null&&t!==''){ lay.bindTooltip(esc(t),{permanent:true,direction:'top',className:'lbl',pane:'tooltipPane',offset:[0,-4]}); } }
     }
   });
+  g._rend=rend;
   return g;
+}
+/* ---- Heavy vectors: level-of-detail packages (data/vlod/Lnn, built by _build/vlod_u.py) ----
+   Level 0 (whole layer, simplified below 1 screen pixel, with attributes) loads when the layer is switched on;
+   finer levels load only the cells in view, when zoomed in. Look is the same, download is a fraction. */
+function decRing(a,q){ var o=new Array(a.length/2),x=0,y=0; for(var i=0,j=0;i<a.length;i+=2,j++){ x+=a[i]; y+=a[i+1]; o[j]=[x/q,y/q]; } return o; }
+function decGeom(e,q){
+  if(!e) return null; var t=e[0], c=e[1];
+  if(t==='L') return {type:'LineString',coordinates:decRing(c,q)};
+  if(t==='ML') return {type:'MultiLineString',coordinates:c.map(function(r){return decRing(r,q);})};
+  if(t==='P') return {type:'Polygon',coordinates:c.map(function(r){return decRing(r,q);})};
+  return {type:'MultiPolygon',coordinates:c.map(function(p){return p.map(function(r){return decRing(r,q);});})};
+}
+window.__VLL=function(id,d){ var l=LAYERS[id]; if(!l) return; l.lodQ=d.q;
+  var fs=d.g.map(function(e,i){ var p={}, v=d.p[i]; d.f.forEach(function(k,j){ p[k]=v[j]; }); return {type:'Feature',properties:p,geometry:decGeom(e,d.q)}; });
+  l.data={type:'FeatureCollection',features:fs}; var cb=pending[id]; delete pending[id]; if(cb) cb(); };
+window.__VLH=function(id,lv,k,d){ var l=LAYERS[id]; if(!l||!l.lodGot) return; var q=l.lodQ||1e5;
+  l.lodGot[lv+'/'+k]=d.i.map(function(fi,j){ var f=l.data.features[fi]; return {type:'Feature',properties:f.properties,geometry:decGeom(d.g[j],q)}; });
+  var cbs=l.lodWait[lv+'/'+k]||[]; delete l.lodWait[lv+'/'+k]; cbs.forEach(function(f){ f(); }); };
+function lodCell(l,lv,k,cb){
+  var key=lv+'/'+k; if(l.lodGot[key]){ cb(); return; }
+  if(l.lodWait[key]){ l.lodWait[key].push(cb); return; }
+  l.lodWait[key]=[cb]; var v=CFG.vector[l.id].lod.v;
+  loadScript('data/vlod/'+l.id+'/'+lv+'/'+k+'.js?v='+v,function(){ delete l.lodWait[key]; });
+}
+function buildLod(l){
+  var lod=CFG.vector[l.id].lod, base=buildVector(l), rend=base._rend, grp=L.featureGroup([base]);
+  l.lodGot=l.lodGot||{}; l.lodWait=l.lodWait||{};
+  var lvl=[base], has=[{}], cur=0, seq=0;
+  function want(){ var z=map.getZoom(), i=0; lod.lv.forEach(function(x,j){ if(z>=x.z) i=j; }); return i; }
+  function show(i){ if(cur===i) return; grp.removeLayer(lvl[cur]); grp.addLayer(lvl[i]); cur=i; }
+  function upd(){
+    if(!grp._map) return; var i=want(), my=++seq;
+    if(i===0){ show(0); return; }
+    var vb=map.getBounds().pad(0.3), c=lod.lv[i].c, need=Object.keys(c).filter(function(k){ var b=c[k]; return vb.intersects(L.latLngBounds([[b[1],b[0]],[b[3],b[2]]])); });
+    var miss=need.filter(function(k){ return !l.lodGot[i+'/'+k]; });
+    if(miss.length){ var left=miss.length; miss.forEach(function(k){ lodCell(l,i,k,function(){ if(--left===0 && my===seq) upd(); }); }); return; }
+    if(!lvl[i]){ lvl[i]=buildVector(l,{type:'FeatureCollection',features:[]},rend); has[i]={}; }
+    need.forEach(function(k){ if(!has[i][k]){ has[i][k]=1; lvl[i].addData(l.lodGot[i+'/'+k]); } });
+    show(i);
+  }
+  grp.on('add',function(){ map.on('moveend',upd); upd(); });
+  grp.on('remove',function(){ map.off('moveend',upd); });
+  return grp;
 }
 function buildRaster(l){
   var m=CFG.raster[l.id]; if(!m||!m.file) return null;
@@ -129,11 +173,12 @@ function ensureLayer(l,cb){
   if(l.type==='raster'){ l.leaf=buildRaster(l); cb(); return; }
   if(l.type==='vector'){
     var vm=CFG.vector[l.id]; if(!vm||vm.error){ l.leaf=null; cb(); return; }
-    if(l.data){ l.leaf=buildVector(l); cb(); return; }
-    if(pending[l.id]){ var old=pending[l.id]; pending[l.id]=function(){old();}; return; }
+    var mk=function(){ return vm.lod?buildLod(l):buildVector(l); };
+    if(l.data){ l.leaf=mk(); cb(); return; }
+    if(pending[l.id]){ var old=pending[l.id]; pending[l.id]=function(){ old(); cb(); }; return; }
     $('#loading').hidden=false;
-    pending[l.id]=function(){ $('#loading').hidden=true; l.leaf=buildVector(l); cb(); };
-    loadScript('data/vector/'+l.id+'.js',function(){ $('#loading').hidden=true; delete pending[l.id]; alert('לא ניתן לטעון את השכבה'); });
+    pending[l.id]=function(){ $('#loading').hidden=true; if(!l.leaf) l.leaf=mk(); cb(); };
+    loadScript(vm.lod?('data/vlod/'+l.id+'/0.js?v='+vm.lod.v):('data/vector/'+l.id+'.js'),function(){ $('#loading').hidden=true; delete pending[l.id]; alert('לא ניתן לטעון את השכבה'); });
     return;
   }
   cb();
