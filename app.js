@@ -117,7 +117,11 @@ function buildVector(l){
 }
 function buildRaster(l){
   var m=CFG.raster[l.id]; if(!m||!m.file) return null;
-  return L.imageOverlay('data/raster/'+m.file,m.bounds,{pane:'p_'+l.id,opacity:l.op==null?1:l.op,interactive:false});
+  var o={pane:'p_'+l.id,opacity:l.op==null?1:l.op,interactive:false};
+  /* tiled pyramid (data/tiles/Lnn/z/x/y.webp): only the tiles in view are loaded, at the current zoom's resolution */
+  if(m.tz){ o.bounds=L.latLngBounds(m.bounds).pad(0.002); o.minNativeZoom=m.tz[0]; o.maxNativeZoom=m.tz[1]; o.maxZoom=18; o.noWrap=true; o.keepBuffer=1; o.updateWhenZooming=false;
+    return L.tileLayer('data/tiles/'+l.id+'/{z}/{x}/{y}.webp',o); }
+  return L.imageOverlay('data/raster/'+m.file,m.bounds,o);
 }
 function effOn(it){ if(!it.on) return false; var p=it.parent; while(p){ if(!p.on) return false; p=p.parent; } return true; }
 function ensureLayer(l,cb){
@@ -435,7 +439,7 @@ function renderFiles(){
     var v=$('.v',tr); if(v) v.onclick=function(){ openViewer(f,enc(f.url),f.view); };
     var m=$('.m',tr); if(m) m.onclick=function(){ showOnMap(f.layers); };
     var ib=$('.i',tr); if(ib) ib.onclick=function(){ var L0=LAYERS[f.layers[0]]; if(L0) openInfo(L0); };
-    var p=$('.p',tr); if(p) p.onclick=function(){ openViewer(f,'data/raster/'+CFG.raster[f._pv].file,'image'); };
+    var p=$('.p',tr); if(p) p.onclick=function(){ var m=CFG.raster[f._pv]; openViewer(f,m.pv?'data/preview/'+m.pv:'data/raster/'+m.file,'image'); };
     tb.appendChild(tr);
   });
   var hiddenAux=(fq?0:curDir.files.filter(function(f){return f.aux;}).length);
