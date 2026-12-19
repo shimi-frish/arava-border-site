@@ -76,6 +76,10 @@ function qaStyle(l){ return {color:'#ffe600',opacity:0.65,weight:Math.max(6,Math
 function qaApply(l){ var p=map.getPane('p_'+l.id); if(p) p.style.mixBlendMode=(QA&&l.qaW)?'multiply':''; }
 function wpx(w){ if(w==null) return 1.5; return Math.max(0.6,Math.min(6,w*0.6)); }
 function dashOf(d){ return d==='dash'?'6 4':d==='dot'?'1 4':d==='dash dot'?'6 3 1 3':d==='markerline'?'2 6':null; }
+var _HP={};
+function hatchOf(c){ if(_HP[c]) return _HP[c]; var n=9,cv=document.createElement('canvas'); cv.width=cv.height=n; var x=cv.getContext('2d');
+  x.strokeStyle=c; x.lineWidth=0.8; x.beginPath(); x.moveTo(0,n); x.lineTo(n,0); x.moveTo(-1,1); x.lineTo(1,-1); x.moveTo(n-1,n+1); x.lineTo(n+1,n-1); x.stroke();
+  return (_HP[c]=x.createPattern(cv,'repeat')); }
 function styleOf(s){
   if(!s) return {color:'#3388ff',weight:1.5};
   var o={};
@@ -84,6 +88,7 @@ function styleOf(s){
   else if(s.k==='line'){ o.color=s.stroke||'#333'; o.opacity=s.so==null?1:s.so; o.weight=wpx(s.w); o.fill=false; if(s.dash==='markerline'){o.weight=4;o.lineCap='butt';} }
   else { o.radius=Math.max(2.5,Math.min(9,(s.size||6)*0.45)); o.fillColor=s.fill||'#888'; o.fillOpacity=s.fo==null?1:s.fo; o.color=s.stroke||'#222'; o.weight=1; o.opacity=s.so==null?1:s.so;
     if(o.fillOpacity===0 && o.opacity===0){o.fillOpacity=0;o.opacity=0;} }
+  if(s.hatch){ o.fill=true; o.fillColor=hatchOf(s.hatch); o.fillOpacity=1; }
   var d=dashOf(s.dash); if(d) o.dashArray=d;
   return o;
 }
