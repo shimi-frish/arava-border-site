@@ -67,6 +67,10 @@ ORDER.forEach(function(l){ if(l.type==='xyz'){ l.isBase=true; } });
 /* panes: top of the QGIS tree drawn on top */
 var N=ORDER.length;
 ORDER.forEach(function(l,i){ var p=map.createPane('p_'+l.id); p.style.zIndex=String(300+(N-i)); });
+/* 1994 treaty line (alt 5) = reference for all comparisons: always on top of other lines */
+(function(){ var p=map.getPane('p_L05'); if(p) p.style.zIndex=String(300+N+2); })();
+/* boundary-pillar labels (L07) only when zoomed in */
+(function(){ function zc(){ map.getContainer().classList.toggle('z-lt12', map.getZoom()<12); } map.on('zoomend',zc); zc(); })();
 
 /* QA "highlighter" mode: lines traced from a source map drawn as a wide semi-transparent yellow marker (multiply blend), so the map symbol below stays visible */
 var QA=false, QA_W={'1':400,'2':200,'3':150,'7':300};  // marker width in metres on the ground, per alternative
@@ -111,11 +115,11 @@ function buildVector(l,data,rend){
   var g=L.geoJSON(data||l.data,{
     pane:pane,
     filter:function(f){ return !l.cats || featStyle(l,f)!==null; },
-    style:function(f){ var s=(QA&&l.qaW)?qaStyle(l):(featStyle(l,f)||{}); s.renderer=rend; s.pane=pane; if(l.sizeBy&&f&&f.properties&&s.radius!=null){ var _w=+f.properties[l.sizeBy]; s.radius=Math.min(22,3.5+Math.sqrt(_w>0?_w:0)/12); } if(opac<1){ if(s.opacity!=null)s.opacity*=opac; if(s.fillOpacity!=null)s.fillOpacity*=opac;} return s; },
-    pointToLayer:function(f,ll){ var s=featStyle(l,f)||{}; s.renderer=rend; s.pane=pane; if(l.sizeBy&&f.properties){ var _v=+f.properties[l.sizeBy]; s.radius=Math.min(22,3.5+Math.sqrt(_v>0?_v:0)/12); } return L.circleMarker(ll,s); },
+    style:function(f){ var s=(QA&&l.qaW)?qaStyle(l):(featStyle(l,f)||{}); s.renderer=rend; s.pane=pane; if(l.id==='L07'){ s.radius=3; } if(l.sizeBy&&f&&f.properties&&s.radius!=null){ var _w=+f.properties[l.sizeBy]; s.radius=Math.min(22,3.5+Math.sqrt(_w>0?_w:0)/12); } if(opac<1){ if(s.opacity!=null)s.opacity*=opac; if(s.fillOpacity!=null)s.fillOpacity*=opac;} return s; },
+    pointToLayer:function(f,ll){ var s=featStyle(l,f)||{}; s.renderer=rend; s.pane=pane; if(l.id==='L07'){ s.radius=3; } if(l.sizeBy&&f.properties){ var _v=+f.properties[l.sizeBy]; s.radius=Math.min(22,3.5+Math.sqrt(_v>0?_v:0)/12); } return L.circleMarker(ll,s); },
     onEachFeature:function(f,lay){
       lay.on('click',function(e){ L.popup({maxWidth:380}).setLatLng(e.latlng).setContent(popupHtml(l,f)).openOn(map); });
-      if(l.label && f.properties){ var t=f.properties[l.label.field]; if(t!=null&&t!==''){ lay.bindTooltip(esc(t),{permanent:true,direction:'top',className:'lbl',pane:'tooltipPane',offset:[0,-4]}); } }
+      if(l.label && f.properties){ var t=f.properties[l.label.field]; if(t!=null&&t!==''){ lay.bindTooltip(esc(t),{permanent:true,direction:'top',className:'lbl lbl_'+l.id,pane:'tooltipPane',offset:[0,-4]}); } }
     }
   });
   g._rend=rend;

@@ -242,3 +242,4 @@ mark{background:#ffe58f;padding:0}
 .card.lit .tag{background:var(--hover);border:1px solid var(--line);border-radius:10px;padding:1px 8px;font-size:12px}
 .card.lit p.prose{margin:2px 0}
 .leaflet-container .leaflet-tooltip-pane{direction:ltr}.leaflet-container .lbl{direction:rtl;unicode-bidi:plaintext}
+.z-lt12 .lbl_L07{display:none}
